@@ -39,7 +39,7 @@ export function CaseIntake({evidenceCount,onComplete,onBriefing}:{evidenceCount:
       <div className="intake-actions"><button className="intake-enter" ref={enter} onClick={()=>finish('enter')}>OPEN CASE FILE <span>↗</span></button><button onClick={()=>finish('enter',onBriefing)}>RECRUITER BRIEFING</button></div>
     </div>
     <article className="intake-subject" aria-label="Primary subject: Sparsh Sunil Naik">
-      <span className="intake-clip" aria-hidden="true"/><div><small>PRIMARY SUBJECT / CASE 000</small><h2>SPARSH<br/>SUNIL NAIK</h2><b>AI · SOFTWARE · SYSTEMS</b></div><ProfilePortrait/>
+      <span className="intake-clip" aria-hidden="true"/><div><small>PRIMARY SUBJECT / CASE 000</small><h2>SPARSH<br/>SUNIL<br/>NAIK</h2><b>AI · SOFTWARE · SYSTEMS</b></div><ProfilePortrait/>
       <footer><span>IDENTITY CONFIRMED</span><span>{evidenceCount} PROJECT FILES</span></footer>
     </article>
     <p className="intake-footnote">PRESS ESC TO SKIP · NO ARTIFICIAL LOADING DELAY</p>

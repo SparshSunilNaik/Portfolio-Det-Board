@@ -100,3 +100,6 @@
 .evidence{display:flex;flex-direction:column;padding-bottom:44px}
 .evidence>*{flex-shrink:0}
 .evidence>p{flex:1 1 auto;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.2em),transparent)}
+/* Intro name card: size the name to its column so "SPARSH" never runs under the portrait. */
+.intake-subject>div{container-type:inline-size}
+.intake-subject h2{font-size:clamp(32px,15cqi,56px);white-space:nowrap}

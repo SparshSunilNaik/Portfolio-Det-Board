@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction, type WheelEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction } from 'react'
 import { projects, relationships } from '../../data/projects'
 import { fitCamera, focusCamera, zoomAt, BOARD } from '../../lib/board'
 import { filterProjects } from '../../lib/search'
@@ -20,11 +20,13 @@ export function InvestigationBoard({camera,setCamera,selectedId,onSelect,categor
   const illuminate=(e:PointerEvent<HTMLDivElement>)=>{if(reducedMotion.current||!shell.current)return;const box=shell.current.getBoundingClientRect();const x=44+Math.min(1,Math.max(0,(e.clientX-box.left)/box.width))*16,y=40+Math.min(1,Math.max(0,(e.clientY-box.top)/box.height))*14;shell.current.style.setProperty('--light-x',`${x}%`);shell.current.style.setProperty('--light-y',`${y}%`)}
   const move=(e:PointerEvent<HTMLDivElement>)=>{illuminate(e);if(!pointers.current.has(e.pointerId))return;const p=local(e);pointers.current.set(e.pointerId,p);const activePinch=pinch.current;if(pointers.current.size===2&&activePinch){const [a,b]=[...pointers.current.values()];const midX=(a.x+b.x)/2,midY=(a.y+b.y)/2;setCamera(zoomAt(activePinch.camera,activePinch.midX,activePinch.midY,activePinch.camera.scale*Math.hypot(a.x-b.x,a.y-b.y)/activePinch.distance));setCamera(c=>({...c,x:c.x+(midX-activePinch.midX),y:c.y+(midY-activePinch.midY)}));return}const activeDrag=drag.current;if(activeDrag){const dx=p.x-activeDrag.x,dy=p.y-activeDrag.y;if(Math.abs(dx)+Math.abs(dy)>5)activeDrag.moved=true;setCamera(c=>({...c,x:activeDrag.cx+dx,y:activeDrag.cy+dy}))}}
   const up=(e:PointerEvent<HTMLDivElement>)=>{pointers.current.delete(e.pointerId);if(pointers.current.size<2)pinch.current=null;if(pointers.current.size===0){drag.current=null;setDragging(false)}}
-  const wheel=(e:WheelEvent<HTMLDivElement>)=>{e.preventDefault();const p=local(e);setCamera(c=>zoomAt(c,p.x,p.y,c.scale*Math.exp(-e.deltaY*.0012)))}
+  // React attaches wheel listeners as passive, so preventDefault() there is ignored and
+  // ctrl+wheel / trackpad pinch would zoom the whole page. Attach a non-passive listener instead.
+  useEffect(()=>{const node=shell.current;if(!node)return;const wheel=(e:globalThis.WheelEvent)=>{e.preventDefault();const b=node.getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;const delta=e.deltaMode===1?e.deltaY*16:e.deltaY;setCamera(c=>zoomAt(c,x,y,c.scale*Math.exp(-delta*.0012)))};node.addEventListener('wheel',wheel,{passive:false});return()=>node.removeEventListener('wheel',wheel)},[setCamera])
   const fit=()=>{const b=shell.current!.getBoundingClientRect();setCamera(fitCamera(b.width,b.height))}
   const identity={x:1510,y:850,width:900,height:650,rotation:-.4}
   const first=projects.find(p=>p.id==='cobot')!
-  return <div className={`board-viewport ${dragging?'is-dragging':''}`} ref={shell} onPointerDown={down} onPointerMove={move} onPointerLeave={()=>{shell.current?.style.removeProperty('--light-x');shell.current?.style.removeProperty('--light-y');setPreviewId(null)}} onPointerUp={up} onPointerCancel={up} onWheel={wheel} onClick={(e)=>{if(!(e.target as HTMLElement).closest('.evidence,.identity-dossier'))onSelect(null)}}>
+  return <div className={`board-viewport ${dragging?'is-dragging':''}`} ref={shell} onPointerDown={down} onPointerMove={move} onPointerLeave={()=>{shell.current?.style.removeProperty('--light-x');shell.current?.style.removeProperty('--light-y');setPreviewId(null)}} onPointerUp={up} onPointerCancel={up} onClick={(e)=>{if(!(e.target as HTMLElement).closest('.evidence,.identity-dossier'))onSelect(null)}}>
     <div className="board" style={{width:BOARD.width,height:BOARD.height,transform:`translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.scale})`}}>
       <BoardAtmosphere/>
       <div className="zone zone--experience"><b>PROFESSIONAL EXPERIENCE — CASE FILES</b></div><div className="zone zone--robotics"><b>A / AUTONOMOUS SYSTEMS</b></div><div className="zone zone--infra"><b>B / INFRASTRUCTURE &amp; CLOUD</b></div><div className="zone zone--agents"><b>C / AGENTS, ASSESSMENT &amp; RETRIEVAL</b></div><div className="zone zone--research"><b>D / MACHINE LEARNING RESEARCH</b></div>

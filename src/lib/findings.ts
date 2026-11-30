@@ -16,6 +16,6 @@ export function createProjectFinding(project: Project): ProjectFinding {
     mission:project.problem,
     implementation:project.engineered.slice(0,3),
     validation,
-    boundary:qualified.length?qualified.slice(0,2):[`Evidence source: ${project.source}`],
+    boundary:qualified.length?qualified.slice(0,2):project.challenges.slice(0,1),
   }
 }

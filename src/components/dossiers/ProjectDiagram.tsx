@@ -5,12 +5,12 @@ const supported=new Set(['elma-labs','cobot','egonav','polaris','network-slicing
 export function ProjectDiagram({project}:{project:Project}){
   if(!supported.has(project.id))return null
   return <figure className={`project-diagram project-diagram--${project.id}`}>
-    <figcaption><span>VERIFIED SYSTEM TRACE</span><b>{diagramTitle(project.id)}</b></figcaption>
+    <figcaption><span>SYSTEM TRACE</span><b>{diagramTitle(project.id)}</b></figcaption>
     <svg viewBox="0 0 900 210" role="img" aria-label={`${project.shortTitle} technical workflow`}>
       <defs><marker id={`arrow-${project.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z"/></marker></defs>
       {diagram(project.id,`url(#arrow-${project.id})`)}
     </svg>
-    <small>SCHEMATIC LABELS ARE LIMITED TO THE VERIFIED PORTFOLIO RECORD.</small>
+    <small>SIMPLIFIED VIEW OF THE SYSTEM ARCHITECTURE.</small>
   </figure>
 }
 function diagramTitle(id:string){return ({'elma-labs':'FIRMWARE ↔ HOST VALIDATION','cobot':'EVIDENCE → ASSESSMENT → REVIEW','egonav':'PERCEPTION → REASONING → BOUNDED ACTION','polaris':'RGB AUTONOMY & RECOVERY LOOP','network-slicing':'5G TRAFFIC → MEC ORCHESTRATION','dynamic-pricing':'ALGORITHM COMPARISON WORKFLOW'} as Record<string,string>)[id]}

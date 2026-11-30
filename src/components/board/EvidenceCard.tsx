@@ -12,7 +12,7 @@ export const EvidenceCard=memo(function EvidenceCard({project,selected,dimmed,co
     {project.kind==='terminal'&&<pre aria-hidden="true">$ inspect --case {project.caseNo.toLowerCase()}<br/>status: {project.status.toLowerCase()}<br/>trace: verified_</pre>}
     {project.id==='cobot'&&<div className="cobot-schematic" aria-hidden="true"><span>BROWSER</span><i>→</i><span>NEXT.JS</span><i>→</i><span>FASTAPI</span><b>↙ SQLITE&nbsp;&nbsp;↘ OLLAMA</b></div>}
     {project.kind==='telemetry'&&<div className="telemetry-grid" aria-hidden="true"><i/><i/><i/><i/></div>}
-    <h2>{project.shortTitle}</h2><p>{project.summary}</p>{connectionCount>0&&<span className="evidence-context">{connectionCount.toString().padStart(2,'0')} VERIFIED {connectionCount===1?'CONNECTION':'CONNECTIONS'}</span>}
+    <h2>{project.shortTitle}</h2><p>{project.summary}</p>{connectionCount>0&&<span className="evidence-context">{connectionCount.toString().padStart(2,'0')} CONNECTED {connectionCount===1?'CASE':'CASES'}</span>}
     <div className="evidence-footer"><span>{project.year}</span><span>{project.status}</span><b>OPEN FILE ↗</b></div>
   </article>
 })

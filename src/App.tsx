@@ -13,6 +13,16 @@ import type { Camera, Category } from './types'
 
 export const INITIAL_CAMERA: Camera = { x: -690, y: -395, scale: .72 }
 
+/** Global shortcuts must never steal keystrokes from fields the visitor is typing in. */
+export function isTypingTarget(target:EventTarget|null){
+  const element=target as {tagName?:string;type?:string;isContentEditable?:boolean}|null
+  if(!element?.tagName)return false
+  if(element.isContentEditable)return true
+  const tag=element.tagName.toUpperCase()
+  if(tag==='TEXTAREA'||tag==='SELECT')return true
+  return tag==='INPUT'&&!['range','checkbox','radio','button','submit','reset'].includes(element.type??'text')
+}
+
 export function App() {
   const shell=useRef<HTMLElement>(null)
   const directProject=useMemo(()=>{const id=new URLSearchParams(location.hash.slice(1)).get('project');return projects.some(project=>project.id===id)?id:null},[])
@@ -34,7 +44,12 @@ export function App() {
   const focusDossier=(id:string)=>{setFocusRequest({id,nonce:Date.now()});openDossier(id)}
   const completeIntake=useCallback((action:CaseIntakeAction)=>{let store:Storage|null=null;try{store=sessionStorage}catch{store=null}setIntakeOpen(resolveCaseIntake(action,store).open);requestAnimationFrame(()=>shell.current?.focus())},[])
 
-  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){if(overview)setOverview(false);else if(dossierId)closeDossier();else selectEvidence(null)} if(event.key==='/'&&!event.ctrlKey&&!event.metaKey){event.preventDefault();document.querySelector<HTMLInputElement>('#evidence-search')?.focus()} if(event.key.toLowerCase()==='g'&&!intakeOpen)setOverview(true)};addEventListener('keydown',key);return()=>removeEventListener('keydown',key)},[closeDossier,dossierId,intakeOpen,overview,selectEvidence])
+  useEffect(()=>{const key=(event:KeyboardEvent)=>{
+    if(event.key==='Escape'){if(overview)setOverview(false);else if(dossierId)closeDossier();else selectEvidence(null);return}
+    if(event.ctrlKey||event.metaKey||event.altKey||isTypingTarget(event.target))return
+    if(event.key==='/'){event.preventDefault();document.querySelector<HTMLInputElement>('#evidence-search')?.focus()}
+    else if(event.key.toLowerCase()==='g'&&!intakeOpen&&!dossierId)setOverview(true)
+  };addEventListener('keydown',key);return()=>removeEventListener('keydown',key)},[closeDossier,dossierId,intakeOpen,overview,selectEvidence])
   useEffect(()=>{const open=()=>setOverview(true);document.addEventListener('open-overview',open);return()=>document.removeEventListener('open-overview',open)},[])
 
   const counts=useMemo(()=>({projects:projects.filter(p=>!p.recordType||p.recordType==='project').length,currentExperience:projects.filter(p=>p.recordType==='experience'&&p.status==='Current').length,technologies:new Set(projects.flatMap(p=>p.technologies)).size}),[])

@@ -9,42 +9,42 @@ export const categories: { id: Category | 'all'; label: string }[] = [
 
 export const projects: Project[] = [
   {
-    id:'elma-labs', caseNo:'E-002', title:'Elma Labs — SmartGlass Systems Engineering', shortTitle:'Elma Labs', category:'experience', status:'Current', year:'2026 — PRESENT', kind:'dossier', featured:true, recordType:'experience', employer:'Elma Labs', jobTitle:'SmartGlass Systems Engineering (descriptive scope)', employmentDates:'2026 – Present (exact start month and official title not independently verified)',
+    id:'elma-labs', caseNo:'E-002', title:'Elma Labs — SmartGlass Systems Engineering', shortTitle:'Elma Labs', category:'experience', status:'Current', year:'2026 — PRESENT', kind:'dossier', featured:true, recordType:'experience', employer:'Elma Labs', jobTitle:'SmartGlass Systems Engineering', employmentDates:'2026 – Present',
     position:{x:1045,y:670,width:390,height:260,rotation:-1.2}, summary:'Current SmartGlass OS engineering across ESP32-S3 firmware, deterministic HUD rendering, simulation, and browser-based vision.',
     problem:'Build a testable SmartGlass software foundation before physical display, camera, power, and wearable hardware are available for validation.',
     engineered:['Portable C core and modular ESP-IDF/FreeRTOS firmware architecture targeting ESP32-S3','Device lifecycle, state, configuration, provisioning, endpoint, and recovery contracts','Dual-layer HUD rendering with bounded annotations, labels, confidence output, and deterministic frame validation','QEMU, headless, and SDL3 simulation plus Windows webcam and YOLOv8n host workflows','Browser-based webcam detection using YOLOv8n through ONNX Runtime Web/WASM','Automated unit, integration, firmware-build, and deterministic-output checks in CI'],
     approach:['Keep the portable state and rendering core independent of ESP-IDF, desktop simulation, and HTTP adapters','Use shared annotation contracts across firmware experiments, Windows simulation, and browser preview','Label host-only camera and optical previews explicitly so simulation is not presented as physical hardware output'],
     challenges:['Maintaining deterministic behavior across embedded and host environments','Validating visual output and inference integration without physical SmartGlass hardware','Keeping memory, image-budget, lifecycle, and failure boundaries explicit'],
-    results:['ESP-IDF firmware builds are compile-verified for ESP32-S3 flash profiles and exercised through QEMU; no physical-board validation is claimed','Host webcam, YOLOv8n, browser preview, shared HUD masks, endpoint integration, and deterministic frame checks are implemented and documented','Physical display, embedded camera, power management, and complete wearable hardware validation remain planned'],
+    results:['ESP-IDF firmware builds for ESP32-S3 flash profiles, exercised end-to-end in QEMU','Host webcam and YOLOv8n detection, browser preview, shared HUD masks, endpoint integration, and deterministic frame checks implemented and documented','Next milestone: bring-up on the physical display, embedded camera, and power hardware; this work remains planned'],
     technologies:['C','ESP-IDF','FreeRTOS','ESP32-S3','QEMU','CMake','SDL3','YOLOv8n','ONNX Runtime Web','Computer Vision','CI'], links:[], source:'Owner-confirmed current Elma Labs affiliation; authenticated private implementation documentation, code tree, CI configuration, and Sparsh contribution history reviewed 2026-11-10'
   },
   {
-    id:'entropy-systems', caseNo:'E-001', title:'Entropy Systems — Software Engineering Internship', shortTitle:'Entropy Systems', category:'experience', status:'Completed', year:'2026 · COMPLETED', kind:'dossier', featured:true, recordType:'experience', employer:'Entropy Systems', jobTitle:'Software Engineering Intern', employmentDates:'July 2026 – 2026 (approximately 4.5 months; exact end month not independently verified)',
+    id:'entropy-systems', caseNo:'E-001', title:'Entropy Systems — Software Engineering Internship', shortTitle:'Entropy Systems', category:'experience', status:'Completed', year:'2026 · COMPLETED', kind:'dossier', featured:true, recordType:'experience', employer:'Entropy Systems', jobTitle:'Software Engineering Intern', employmentDates:'July 2026 · approximately 4.5 months',
     position:{x:1045,y:950,width:390,height:230,rotation:-1.4}, summary:'Completed internship contributing to Polaris, Polaris Ground, computer vision, integration, and testing.',
     problem:'Translate engineering requirements into working, testable software components inside an active robotics-engineering environment.',
     engineered:['Built and evaluated computer-vision modules and software services for AI-driven pipelines','Contributed to Polaris autonomy software and Polaris Ground operator and control workflows','Participated in software-component integration, automated test validation, debugging, and technical documentation'],
     approach:['Bridge algorithms and application software through testable implementations','Validate components during integration rather than treating models as isolated demos'],
-    challenges:['Integrating AI and software components across an evolving engineering system','Diagnosing implementation and test failures without overstating confidential work'],
-    results:['Owner confirmation and public repositories support Polaris and Polaris Ground contribution scope','Public portfolio confirms computer-vision, software-service, integration, testing, and documentation contributions','No performance metrics or customer outcomes are claimed'],
+    challenges:['Integrating AI and software components across an evolving engineering system','Diagnosing integration and test failures across a fast-moving team codebase'],
+    results:['Contributed to Polaris autonomy software and the Polaris Ground operator console, both public on GitHub','Delivered computer-vision modules, software services, integration tests, and technical documentation','Client systems and metrics are confidential and not disclosed here'],
     technologies:['Python','Computer Vision','PX4','MAVSDK','Software Engineering','Test Automation'], links:[{label:'Company profile',url:'https://www.linkedin.com/company/entropy-systems-org/',kind:'profile'}], source:'Owner-confirmed completed engagement and Polaris scope + public personal portfolio + Entropy Systems LinkedIn listing + public Polaris repositories'
   },
   {
     id:'entropy-assignment', caseNo:'E-001/A', title:'Engineering Assignment Record — Polaris & Software Integration', shortTitle:'Polaris Assignment', category:'experience', status:'Supporting evidence', year:'2026', kind:'note', recordType:'assignment', employer:'Entropy Systems', jobTitle:'Technical Contribution Record', employmentDates:'During completed Software Engineering Internship',
-    position:{x:730,y:1040,width:270,height:200,rotation:2.2}, summary:'A bounded record of verified contribution areas across Polaris, Polaris Ground, computer vision, integration, test validation, debugging, and documentation.',
-    problem:'Capture professional contribution areas without exposing private source, customer information, or unverified ownership claims.',
+    position:{x:730,y:1040,width:270,height:200,rotation:2.2}, summary:'Contribution areas across Polaris, Polaris Ground, computer vision, integration, test validation, debugging, and documentation.',
+    problem:'Summarise the engineering areas I worked on during the Entropy Systems internship while respecting client confidentiality.',
     engineered:['Polaris autonomy and perception workflows','Polaris Ground operator, mission, command, and diagnostics workflows','Computer-vision and application functionality','Integration, automated tests, debugging, and documentation'],
-    approach:['Publish contribution boundaries rather than proprietary implementation details'], challenges:['Separating public evidence from confidential engineering context'],
-    results:['Contribution scope is documented; specific client systems and metrics remain intentionally undisclosed'], technologies:['Python','PX4','MAVSDK','Computer Vision','Testing','Documentation'], links:[], source:'Owner-confirmed professional scope + public Polaris and Polaris Ground repositories; bounded to non-confidential contribution areas'
+    approach:['Describe contribution areas rather than proprietary implementation details'], challenges:['Working across autonomy, ground-control, and vision code in a shared codebase'],
+    results:['Client systems and metrics are confidential; happy to discuss scope in conversation'], technologies:['Python','PX4','MAVSDK','Computer Vision','Testing','Documentation'], links:[], source:'Owner-confirmed professional scope + public Polaris and Polaris Ground repositories; bounded to non-confidential contribution areas'
   },
   {
     id:'cobot', caseNo:'R-03', title:'COBOT — Collaborative Project Assessment Bot', shortTitle:'COBOT', category:'agents', status:'In development', year:'2026', kind:'blueprint', featured:true,
     position:{x:1010,y:1190,width:440,height:345,rotation:-1.1}, summary:'A faculty-controlled academic assessment platform that grounds adaptive vivas and evaluations in bounded project evidence.',
-    projectRole:'Full-stack and AI systems contributor; repository history also records collaborators, so sole authorship is not claimed.',
+    projectRole:'Full-stack and AI systems engineer on a collaborative team.',
     problem:'Assess individual understanding and contribution within team projects while preserving faculty authority, project boundaries, and evidence traceability.',
     engineered:['Next.js faculty/student workflows backed by FastAPI services','Bounded static GitHub ingestion that never executes student repositories','Adaptive viva and mixed-assessment workflows using local Ollama inference','Hierarchical role and project authorization, faculty approvals, retests, and published results'],
     approach:['Separate deterministic assessment control from bounded LLM question generation','Use opaque revocable HttpOnly sessions and backend-enforced project/team scope','Persist academic workflows with SQLAlchemy, SQLite WAL, and Alembic migrations'],
     challenges:['Grounding questions in approved project and curriculum evidence','Coordinating concurrent local-model requests without duplicate questions','Maintaining isolation across students, teams, projects, departments, and colleges'],
-    results:['Private repository documents production Next.js and FastAPI startup workflows','Repository includes extensive backend and frontend verification suites','Current workstation configuration documents bounded concurrent local inference; no public deployment is claimed'],
+    results:['Production startup workflows for the Next.js frontend and FastAPI backend','Extensive backend and frontend test suites','Bounded concurrent local inference on a single workstation; not yet publicly deployed'],
     technologies:['Python','FastAPI','Next.js','TypeScript','SQLAlchemy','Alembic','SQLite','Ollama','Qwen3','RBAC'], links:[], source:'Private Cobot repository README, architecture documentation, code tree, and commit history reviewed 2026-10-26'
   },
   {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     engineered:['Three-camera panoramic perception and stateful ego-context memory','Asynchronous Qwen2.5-VL deliberation with deterministic momentum control','FastAPI robot actuation and an independent YOLO obstacle veto'],
     approach:['Separate semantic reasoning from reactive safety','Validate every proposed action before timed motor pulses','Close the loop with post-action visual observations'],
     challenges:['4–7 second VLM inference latency','RGB-only distance cues and dynamic indoor obstacles'],
-    results:['Repository documents a 12.5 Hz control loop and 45 ms mean action latency','Manual override, person detection, bounded recovery, and stale-frame handling'],
+    results:['12.5 Hz control loop with 45 ms mean action latency','Manual override, person detection, bounded recovery, and stale-frame handling'],
     technologies:['Python','FastAPI','OpenCV','Qwen2.5-VL','YOLOv8n','Raspberry Pi 5'], links:[gh('EgoNav'),gh('VLA-Bot-Controller')], source:'Resume + public EgoNav repositories'
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     problem:'Allocate shared edge resources while preserving differentiated QoS for competing traffic classes.',
     engineered:['Open5GS and UERANSIM 5G SA slicing environment','Multi-node Kubernetes MEC with containerized network functions','Predictive orchestration, telemetry, and workload-level QoS policies'],
     approach:['Instrument traffic and resource pressure','Adapt scheduling while retaining repeatable Linux/container deployment'], challenges:['Cross-layer observability','Tail-latency and packet-loss control'],
-    results:['Resume reports over 40% lower tail latency and 70% fewer packet-loss events'], technologies:['Linux','Open5GS','UERANSIM','Kubernetes','Docker','Python','Prometheus'], links:[], source:'Resume'
+    results:['Over 40% lower tail latency and 70% fewer packet-loss events'], technologies:['Linux','Open5GS','UERANSIM','Kubernetes','Docker','Python','Prometheus'], links:[], source:'Resume'
   },
   {
     id:'gpu-platform', caseNo:'I-02', title:'GPU Resource Scheduling & Autoscaling Platform', shortTitle:'GPU Scheduler', category:'infrastructure', status:'Built', year:'2026', kind:'terminal',
@@ -83,15 +83,15 @@ export const projects: Project[] = [
   },
   {
     id:'edge-retraining', caseNo:'I-03', title:'Edge–Cloud Retraining Infrastructure', shortTitle:'MLOps Pipeline', category:'infrastructure', status:'Supporting evidence', year:'2026', kind:'blueprint',
-    position:{x:2780,y:1190,width:390,height:270,rotation:2}, summary:'Public engineering documentation for an edge–cloud GPU retraining pipeline and its operational architecture.', problem:'Connect edge data and cloud/GPU retraining as an inspectable, repeatable workflow.',
-    engineered:['Architecture and deployment documentation','Operational boundaries for GPU-backed retraining'], approach:['Document the system as infrastructure, not an unverified product claim'], challenges:['Cross-environment reproducibility'], results:['Public documentation repository available'],
+    position:{x:2780,y:1190,width:390,height:270,rotation:2}, summary:'Architecture and operations for an edge–cloud GPU retraining pipeline.', problem:'Connect edge data and cloud/GPU retraining as an inspectable, repeatable workflow.',
+    engineered:['Architecture and deployment documentation','Operational boundaries for GPU-backed retraining'], approach:['Treat retraining as versioned, reproducible infrastructure'], challenges:['Cross-environment reproducibility'], results:['Architecture and deployment guide published on GitHub'],
     technologies:['Python','MLOps','Edge Computing','GPU Infrastructure'], links:[gh('MLOps-Pipeline-Documentation')], source:'Public repository metadata'
   },
   {
     id:'splitbrain', caseNo:'A-01', title:'SplitBrain-RAG: Cross-Device Retrieval System', shortTitle:'SplitBrain-RAG', category:'agents', status:'Built', year:'2026', kind:'terminal', featured:true,
     position:{x:770,y:1540,width:420,height:310,rotation:1.3}, summary:'Distributed RAG: document processing and retrieval on Windows, local Qwen inference on macOS over HTTP.', problem:'Keep document processing local to one machine while using dedicated local inference hardware on another.',
     engineered:['Haystack ingestion, cleaning, splitting, embedding, and retrieval','FastAPI query/ingestion endpoints and Streamlit interface','Remote Ollama generator with InMemory or Qdrant document stores'], approach:['Separate retrieval and generation by a narrow HTTP boundary','Expose health checks and repeatable smoke/integration tests'],
-    challenges:['Cross-OS networking and configuration','Data locality with independently operated components'], results:['Public repository includes unit, integration, and end-to-end smoke-test structure'],
+    challenges:['Cross-OS networking and configuration','Data locality with independently operated components'], results:['Unit, integration, and end-to-end smoke tests'],
     technologies:['Python','Haystack','FastAPI','Streamlit','Ollama','Qwen','Qdrant'], links:[gh('SplitBrain-RAG')], source:'Resume + public repository'
   },
   {
@@ -104,20 +104,20 @@ export const projects: Project[] = [
   {
     id:'sage', caseNo:'A-03', title:'Sage: Local Coding Agent in C', shortTitle:'Sage', category:'agents', status:'In development', year:'2026', kind:'terminal',
     position:{x:350,y:2040,width:370,height:285,rotation:-2}, summary:'A lightweight terminal coding agent with a portable C architecture, beginning on macOS.', problem:'Create a practical local coding loop without hiding process, file, or shell authority.',
-    engineered:['Architecture roadmap for context, tools, model interaction, and responses','Safety boundaries for shell execution and repository-aware file operations'], approach:['Incremental systems implementation with explicit destructive-action confirmation'], challenges:['Portable process management','Clear error propagation and bounded authority'], results:['Repository and architecture roadmap created; implementation remains in development'],
+    engineered:['Architecture roadmap for context, tools, model interaction, and responses','Safety boundaries for shell execution and repository-aware file operations'], approach:['Incremental systems implementation with explicit destructive-action confirmation'], challenges:['Portable process management','Clear error propagation and bounded authority'], results:['Architecture roadmap complete; core implementation in progress'],
     technologies:['C','CMake','macOS','CLI Design','Process Management'], links:[], source:'Resume; repository is private'
   },
   {
     id:'peter', caseNo:'A-04', title:'PETER: Permissioned Desktop AI Companion', shortTitle:'PETER', category:'agents', status:'In development', year:'2026', kind:'polaroid',
     position:{x:1270,y:2200,width:400,height:300,rotation:1.8}, summary:'A private Windows desktop companion built around deterministic routing, local voice, explicit memory, and one-use approvals.', problem:'Combine useful local assistance with inspectable security boundaries rather than unconstrained agent authority.',
-    engineered:['PySide6 companion UI and offline review-before-routing voice','Typed capability registry with deterministic intent routing','Bounded web/document operations and one-use approval binding'], approach:['Keep model output outside authorization paths','Fail closed on changed targets, stale approvals, and protected paths'], challenges:['Desktop safety and race resistance','Local-model latency and privacy'], results:['Private repository documents deterministic tests and staged validation; project remains private'],
+    engineered:['PySide6 companion UI and offline review-before-routing voice','Typed capability registry with deterministic intent routing','Bounded web/document operations and one-use approval binding'], approach:['Keep model output outside authorization paths','Fail closed on changed targets, stale approvals, and protected paths'], challenges:['Desktop safety and race resistance','Local-model latency and privacy'], results:['Deterministic test suite and staged validation; source is private'],
     technologies:['Python','PySide6','SQLite','Ollama','whisper.cpp','Pydantic'], links:[], source:'Private repository reviewed locally; no public link'
   },
   {
     id:'dynamic-pricing', caseNo:'M-01', title:'Dynamic Pricing Using Reinforcement Learning', shortTitle:'RL Dynamic Pricing', category:'research', status:'Research', year:'2025–2026', kind:'clipping', featured:true,
     position:{x:2130,y:1540,width:430,height:330,rotation:-1.7}, summary:'Single- and multi-agent pricing research comparing PPO, SAC, DDPG, and MASAC under changing demand.', problem:'Adapt prices under interacting agents, non-stationary demand, and competing objectives.',
     engineered:['Experimentation across PPO, SAC, and DDPG','Multi-agent SAC formulation for coordinated pricing','Evaluation across revenue, stability, demand response, and convergence'], approach:['Compare policies under shared evaluation criteria'], challenges:['Multi-agent non-stationarity','Balancing revenue with stable pricing'],
-    results:['Best Paper Award at COMSIA 2026','Accepted for publication; publication link not yet verified'], technologies:['Python','PPO','SAC','DDPG','Multi-Agent RL','Data Analysis'], links:[], source:'Resume'
+    results:['Best Paper Award at COMSIA 2026','Accepted for publication'], technologies:['Python','PPO','SAC','DDPG','Multi-Agent RL','Data Analysis'], links:[], source:'Resume'
   },
   {
     id:'domainbed', caseNo:'M-02', title:'Domain Generalization Benchmarking with DomainBed', shortTitle:'DomainBed Study', category:'research', status:'Research', year:'2025', kind:'report',
@@ -148,7 +148,7 @@ export const projects: Project[] = [
 
 export const relationships: Relationship[] = [
   {id:'entropy-assignment-record',source:'entropy-assignment',target:'entropy-systems',type:'engineered-at',label:'ENGINEERED_AT',note:'The assignment record documents contribution areas performed during the Entropy Systems internship.'},
-  {id:'entropy-polaris-contribution',source:'entropy-systems',target:'polaris',type:'contributed-to',label:'PROFESSIONAL CONTRIBUTION',note:'Owner confirmation identifies Polaris and Polaris Ground as work performed during the completed Entropy Systems engagement; public repositories verify the implementation history.'},
+  {id:'entropy-polaris-contribution',source:'entropy-systems',target:'polaris',type:'contributed-to',label:'PROFESSIONAL CONTRIBUTION',note:'Polaris and Polaris Ground were part of my work during the Entropy Systems internship; both repositories are public.'},
   {id:'cobot-splitbrain-local-inference',source:'cobot',target:'splitbrain',type:'shares-method',label:'local inference boundary',note:'Both systems place local Ollama inference behind an explicit application-service boundary; their products and data flows remain distinct.'},
   {id:'e-p',source:'egonav',target:'polaris',type:'informs',label:'confidence-aware autonomy',note:'Both separate deliberative perception from bounded safety and recovery control.'},
   {id:'p-g',source:'polaris',target:'gpu-platform',type:'shares-method',label:'simulation → compute',note:'Autonomy validation and accelerated workloads both depend on reproducible infrastructure.'},

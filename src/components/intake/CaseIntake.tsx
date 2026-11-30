@@ -36,7 +36,7 @@ export function CaseIntake({evidenceCount,onComplete,onBriefing}:{evidenceCount:
       <p className="intake-kicker">ENGINEERING INVESTIGATION / EVIDENCE IN MOTION</p>
       <h1 id="intake-title">Every system<br/>leaves a trace.</h1>
       <p>Follow the evidence across intelligent software, autonomous systems, embedded vision, infrastructure, and research.</p>
-      <div className="intake-actions"><button className="intake-enter" ref={enter} onClick={()=>finish('enter')}>OPEN CASE FILE <span>↗</span></button><button onClick={()=>finish('enter',onBriefing)}>RECRUITER BRIEFING</button><button className="intake-skip" onClick={()=>finish('skip')}>SKIP INTRO</button></div>
+      <div className="intake-actions"><button className="intake-enter" ref={enter} onClick={()=>finish('enter')}>OPEN CASE FILE <span>↗</span></button><button onClick={()=>finish('enter',onBriefing)}>RECRUITER BRIEFING</button></div>
     </div>
     <article className="intake-subject" aria-label="Primary subject: Sparsh Sunil Naik">
       <span className="intake-clip" aria-hidden="true"/><div><small>PRIMARY SUBJECT / CASE 000</small><h2>SPARSH<br/>SUNIL NAIK</h2><b>AI · SOFTWARE · SYSTEMS</b></div><ProfilePortrait/>

@@ -1,10 +1,12 @@
 import type { Category, Project, Relationship } from '../types'
 
 const gh = (repo: string) => ({ label: 'Repository', url: `https://github.com/SparshSunilNaik/${repo}`, kind: 'repository' as const })
+const site = (repo: string) => ({ label: 'Project site', url: `https://sparshsunilnaik.github.io/${repo}/`, kind: 'demo' as const })
 
 export const categories: { id: Category | 'all'; label: string }[] = [
   { id: 'all', label: 'All evidence' }, { id: 'experience', label: 'Professional experience' }, { id: 'robotics', label: 'Autonomy' }, { id: 'infrastructure', label: 'Infrastructure' },
-  { id: 'agents', label: 'Agents & RAG' }, { id: 'research', label: 'ML research' }, { id: 'achievement', label: 'Achievements' }, { id: 'education', label: 'Foundations' },
+  { id: 'agents', label: 'Agents & RAG' }, { id:'research', label:'ML research' }, { id:'products', label:'Products & voice' }, { id:'tooling', label:'Backend & tooling' },
+  { id:'achievement', label:'Achievements' }, { id:'education', label:'Foundations' },
 ]
 
 export const projects: Project[] = [
@@ -102,10 +104,15 @@ export const projects: Project[] = [
     technologies:['FastAPI','Next.js','React','TypeScript','SQLAlchemy','SQLite','JWT','Pydantic'], links:[gh('Sentinel')], source:'Resume + public repository'
   },
   {
-    id:'sage', caseNo:'A-03', title:'Sage: Local Coding Agent in C', shortTitle:'Sage', category:'agents', status:'In development', year:'2026', kind:'terminal',
-    position:{x:350,y:2040,width:370,height:285,rotation:-2}, summary:'A lightweight terminal coding agent with a portable C architecture, beginning on macOS.', problem:'Create a practical local coding loop without hiding process, file, or shell authority.',
-    engineered:['Architecture roadmap for context, tools, model interaction, and responses','Safety boundaries for shell execution and repository-aware file operations'], approach:['Incremental systems implementation with explicit destructive-action confirmation'], challenges:['Portable process management','Clear error propagation and bounded authority'], results:['Architecture roadmap complete; core implementation in progress'],
-    technologies:['C','CMake','macOS','CLI Design','Process Management'], links:[], source:'Resume; repository is private'
+    id:'sage', caseNo:'A-03', title:'SAGE: Control Plane for Autonomous Coding Agents', shortTitle:'SAGE', category:'agents', status:'In development', year:'2026', kind:'blueprint', featured:true,
+    position:{x:350,y:2040,width:400,height:320,rotation:-2}, summary:'Runs autonomous coding agents on OpenCode with a crash-safe journal, policy on every tool call, independent verification, and human approval before merge.',
+    problem:'A single AI coding session has no durable lifecycle, isolation, policy, or trustworthy verification, so its output cannot be merged with confidence.',
+    engineered:['Event-sourced SQLite journal with run and task state machines that resume after a crash','Planner that turns a goal into a Zod-validated task graph, with one git worktree and one OpenCode server per task','Guard plugin that routes every tool call through a policy engine: path jail, command allow/deny lists, network off by default','Verifier that runs the project’s own test gates and checks for test tampering, plus USD and token budgets'],
+    approach:['Treat the model as untrusted: authority lives in the policy engine, not the prompt','Seven architecture decision records and a threat model; CI runs on Ubuntu and Windows'],
+    challenges:['Exactly-once recovery when the process is killed mid-task','Proving a change is correct without trusting the agent that wrote it'],
+    results:['Crash-resume chaos suite: resumes from 7 kill points with 0 steps re-executed','Resolves 7/7 hidden-test tasks on the deterministic fake engine; live-model numbers are not yet measured'],
+    technologies:['TypeScript','Bun','SQLite','Zod','OpenCode','Git worktrees','GitHub Actions'], links:[gh('sage'),site('sage')], source:'Public sage repository, README, docs/EVALUATION.md',
+    pipeline:['PLAN','WORKTREE','POLICY','VERIFY','APPROVE']
   },
   {
     id:'peter', caseNo:'A-04', title:'PETER: Permissioned Desktop AI Companion', shortTitle:'PETER', category:'agents', status:'In development', year:'2026', kind:'polaroid',
@@ -140,9 +147,177 @@ export const projects: Project[] = [
     technologies:['ESP32','IMU','Python','Neural Networks','IoT'], links:[], source:'Resume'
   },
   {
-    id:'the-web', caseNo:'X-01', title:'THE-WEB: Interactive Investigation Board', shortTitle:'THE-WEB', category:'agents', status:'Built', year:'2026', kind:'polaroid',
-    position:{x:1770,y:2600,width:390,height:275,rotation:-1}, summary:'A React/Vite spatial evidence-wall experiment exploring graph-based storytelling and direct canvas interaction.', problem:'Make a large connected narrative explorable without conventional page structure.', engineered:['Pannable, zoomable board and SVG graph layer','Typed evidence relationships and hash-addressable focus','GitHub Pages deployment workflow'], approach:['Use a data-driven graph over a fixed spatial coordinate system'], challenges:['Balancing dense visual composition with navigation'], results:['Live public deployment on GitHub Pages'],
+    id:'the-web', caseNo:'P-05', title:'THE-WEB: Interactive Investigation Board', shortTitle:'THE-WEB', category:'products', status:'Built', year:'2026', kind:'polaroid',
+    position:{x:4040,y:820,width:390,height:275,rotation:-1}, summary:'A React/Vite spatial evidence-wall experiment exploring graph-based storytelling and direct canvas interaction.', problem:'Make a large connected narrative explorable without conventional page structure.', engineered:['Pannable, zoomable board and SVG graph layer','Typed evidence relationships and hash-addressable focus','GitHub Pages deployment workflow'], approach:['Use a data-driven graph over a fixed spatial coordinate system'], challenges:['Balancing dense visual composition with navigation'], results:['Live public deployment on GitHub Pages'],
     technologies:['React','TypeScript','Vite','SVG','Vitest'], links:[gh('THE-WEB'),{label:'Live site',url:'https://sparshsunilnaik.github.io/THE-WEB/',kind:'demo'}], source:'Public repository and deployment'
+  },
+
+  // ---- Autonomy -------------------------------------------------------------
+  {
+    id:'polaris-ground', caseNo:'R-04', title:'Polaris Ground: Operator Ground Control Station', shortTitle:'Polaris Ground', category:'robotics', status:'In development', year:'2026', kind:'blueprint',
+    position:{x:220,y:1250,width:380,height:260,rotation:1.6}, summary:'A native desktop ground control station that shows vehicle health, mission progress, and safety state in operator language instead of protocol fields.',
+    problem:'Operators need to monitor autonomous vehicles without reading raw MAVLink telemetry, and the console must not expose dangerous commands by accident.',
+    engineered:['Tauri 2 / Rust shell with a React and TypeScript operator UI','VehicleProvider abstraction with a deterministic mock provider, so MAVLink framing stays below one boundary','Leaflet operator map, mission workspace, manual-flight controls, and validated MAVLink UDP connection settings','Zustand state stores with Vitest and React Testing Library coverage'],
+    approach:['Strict layering: UI → product services → vehicle provider','A deliberately small command surface with no parameter writes, firmware changes, or autonomous commands'],
+    challenges:['Presenting autonomy and safety state clearly to non-specialist operators','Keeping the UI testable before the real transport adapter exists'],
+    results:['v0.5.0-beta.1 desktop build; the UI runs in the browser against the mock vehicle','A real MAVLink transport adapter remains planned'],
+    technologies:['Tauri 2','Rust','React','TypeScript','Zustand','Leaflet','Vitest'], links:[gh('Polaris-ground'),{label:'Live UI (mock vehicle)',url:'https://sparshsunilnaik.github.io/Polaris-ground/app/',kind:'demo'}], source:'Public Polaris-ground repository and GitHub Pages build'
+  },
+  // ---- Agents, assessment & retrieval --------------------------------------
+  {
+    id:'local-interviewer', caseNo:'A-05', title:'Local Interviewer: Private AI Mock-Interview Simulator', shortTitle:'Local Interviewer', category:'agents', status:'Built', year:'2026', kind:'report', featured:true,
+    position:{x:240,y:1560,width:380,height:300,rotation:-1.4}, summary:'A voice-capable mock interviewer that runs entirely on local models, so your resume, voice, and answers never leave the machine.',
+    problem:'Practising interviews with AI usually means sending your voice, resume, and answers to a cloud service.',
+    engineered:['FastAPI interview engine with an explicit state machine, question banks, and question-quality checks','Evidence-bound grader with a weighted rubric','Speech adapters for mlx-whisper and faster-whisper, plus Kokoro or OS text-to-speech','Resume and job-description parsing with Markdown, JSON, and PDF report export'],
+    approach:['The backend owns all Ollama traffic and only allows approved model profiles','React client talks to FastAPI over HTTP and WebSocket; SQLite runs in WAL mode with Alembic migrations'],
+    challenges:['Keeping a natural interview flow while grading only on evidence the candidate actually gave','Real-time speech on consumer hardware'],
+    results:['15 interview categories across four difficulty levels','Backend pytest suite plus frontend Vitest and Playwright tests running in CI'],
+    technologies:['Python','FastAPI','SQLAlchemy','Ollama','Whisper','React','TypeScript','WebSocket'], links:[gh('Local-Interviewer'),site('Local-Interviewer')], source:'Public Local-Interviewer repository'
+  },
+  {
+    id:'prashnopatra', caseNo:'A-06', title:'Prashnopatra: Agentic Question-Paper Generation & Validation', shortTitle:'Prashnopatra', category:'agents', status:'Built', year:'2026', kind:'blueprint',
+    position:{x:760,y:1940,width:400,height:290,rotation:1.2}, summary:'Ten cooperating agents draft, de-duplicate, and validate university question papers, with faculty approval as the final gate.',
+    problem:'Setting balanced, syllabus-compliant papers is slow manual work, and LLM-written questions can repeat or drift off-syllabus.',
+    engineered:['Coordinator over ten agents: intake, bank, blueprint, selection, generation, similarity, composition, valuation, validation, and export','Layered duplicate detection: exact match, then TF-IDF, then MiniLM embeddings with block and warn thresholds','Rule-based PASS / WARN / FAIL validation and DOCX/PDF export behind a faculty-approval gate'],
+    approach:['About 70% of each paper comes from an approved question bank; the LLM writes the rest','The LLM only generates and classifies; arithmetic, slotting, similarity, and validation are plain Python'],
+    challenges:['Avoiding near-duplicate questions across a large bank','Working with any OpenAI-compatible provider, including a mock mode for tests'],
+    results:['FastAPI backend and Next.js frontend with a pytest suite'],
+    technologies:['Python','FastAPI','Next.js','sentence-transformers','scikit-learn','SQLite','ReportLab'], links:[gh('Prashnopatra'),site('Prashnopatra')], source:'Public Prashnopatra repository'
+  },
+  {
+    id:'web-vla-agent', caseNo:'A-07', title:'Multi-Domain Vision-Language-Action Web Agent', shortTitle:'Web VLA Agent', category:'agents', status:'Research', year:'2026', kind:'telemetry',
+    position:{x:300,y:2420,width:400,height:290,rotation:-1.8}, summary:'A local-LLM agent that turns plain-English instructions into grounded browser actions across several self-hosted web apps.',
+    problem:'Multi-step, cross-site web tasks fail when an agent clicks elements that do not exist or acts without a safety check.',
+    engineered:['DOM tagging with stable element IDs, so every proposed action is checked against what is actually on the page','Composite orchestrator that splits tasks across domains and passes validated variables between steps, with retry, fallback, and human hand-off','Login, create, edit, and delete flows on self-hosted forum and GitLab instances from the WebArena benchmark','Verifier, risk scorer, and action gate compared against an ungated baseline'],
+    approach:['Plan first, then ground each step before acting','Layered design: orchestration → domain router → per-domain agents → Playwright'],
+    challenges:['LLM hallucinated selectors and fragile multi-step state','Blocking risky actions without stalling useful ones'],
+    results:['20-task, 3-mode safety comparison documented in the experiment reports','Paper draft in progress'],
+    technologies:['Python','Playwright','Ollama','Qwen3','WebArena','GitLab'], links:[gh('Multi-Domain-Vision-Language-Action-Agent-Framework'),site('Multi-Domain-Vision-Language-Action-Agent-Framework')], source:'Public repository and experiment reports'
+  },
+  {
+    id:'pulseboard', caseNo:'A-08', title:'Pulseboard: Fully Local Support Agent Network', shortTitle:'Pulseboard Agents', category:'agents', status:'Built', year:'2026', kind:'terminal',
+    position:{x:820,y:2560,width:400,height:300,rotation:1.5}, summary:'A LangGraph network that answers product-support questions from a knowledge base, checks its own citations, and escalates when unsure. No hosted LLM API.',
+    problem:'Support answers must be grounded in documentation and hand off to a human instead of guessing.',
+    engineered:['Typed LangGraph state machine: triage → retrieval → generate → verify → finalize or safe response','MiniLM retrieval with a cross-encoder reranker','Deterministic verifier that checks citations against evidence, with exactly one retry and a hard loop guard','Structured JSONL node traces and end-to-end scenario tests'],
+    approach:['Deterministic logic is kept separate from model calls','All Hugging Face models pinned to exact commits and able to run offline'],
+    challenges:['Grounded answers from a 0.5B-parameter local model on CPU'],
+    results:['Mean 6.32 s per query on CPU; unanswerable questions exit in under 0.2 s'],
+    technologies:['Python','LangGraph','Transformers','sentence-transformers','Qwen2.5','Pydantic','pytest'], links:[gh('Pulseboard-Support-Agent-Network'),site('Pulseboard-Support-Agent-Network')], source:'Public repository (take-home assignment)'
+  },
+  // ---- Infrastructure --------------------------------------------------------
+  {
+    id:'openstack', caseNo:'I-04', title:'Three-Node OpenStack Private Cloud Automation', shortTitle:'OpenStack Cloud', category:'infrastructure', status:'Built', year:'2026', kind:'terminal',
+    position:{x:3240,y:250,width:390,height:320,rotation:-1.3}, summary:'Bash automation that installs OpenStack Yoga across controller, network, and compute nodes from a single environment file.',
+    problem:'A multi-node OpenStack install by hand is long, fragile, and easy to misconfigure.',
+    engineered:['Controller, Neutron, and compute install scripts driven by one cluster.env','About 20 config templates for Keystone, Glance, Nova, Neutron (ML2/OVS), Horizon, MariaDB, and libvirt','Two-NIC management/provider network model and a verification checklist'],
+    approach:['Template-based configuration generated from one source of truth','Ordered bring-up: controller, then network, then compute'],
+    challenges:['Getting networking right across three machines'],
+    results:['Repeatable three-node OpenStack Yoga deployment on Ubuntu'],
+    technologies:['Bash','OpenStack','Open vSwitch','KVM','libvirt','MariaDB','Ubuntu'], links:[gh('Openstack-Setup-3-nodes'),site('Openstack-Setup-3-nodes')], source:'Public repository'
+  },
+  // ---- Research --------------------------------------------------------------
+  {
+    id:'smart-traffic', caseNo:'M-06', title:'Adaptive Traffic Signals with Computer Vision', shortTitle:'Smart Traffic CV', category:'research', status:'Prototype', year:'2025', kind:'telemetry',
+    position:{x:2660,y:2380,width:390,height:300,rotation:1.2}, summary:'YOLOv3 vehicle counts drive a signal controller that gives green time to the approach with the highest queue-and-wait score.',
+    problem:'Fixed-cycle traffic lights waste green time while queues build up on other approaches.',
+    engineered:['SUMO/TraCI controllers for one and two linked junctions with baseline, max-pressure, and priority modes','Priority score 0.5·(1.025^wait + vehicles), so long waits eventually beat any queue and side streets are not starved','YOLOv3 and OpenCV controller over four CCTV feeds per junction','Gymnasium environment with trained PPO checkpoints'],
+    approach:['The same scoring rule runs in simulation and on camera feeds'],
+    challenges:['Fairness between busy and quiet approaches'],
+    results:['Simulation and camera controllers implemented; no benchmark results published yet'],
+    technologies:['Python','YOLOv3','OpenCV','SUMO','Gymnasium','PPO'], links:[gh('Smart-Traffic-Management-using-CV'),site('Smart-Traffic-Management-using-CV')], source:'Public repository'
+  },
+  // ---- Products & voice ----------------------------------------------------
+  {
+    id:'vaani', caseNo:'P-01', title:'Vaani: Voice-First Form Filling in Kannada, Hindi & English', shortTitle:'Vaani', category:'products', status:'Hackathon', year:'2026', kind:'polaroid', featured:true,
+    position:{x:3980,y:300,width:450,height:345,rotation:-1.2}, summary:'Speak your answers in Kannada, Hindi, English, or a mix, confirm each field, and download a correctly rendered PDF of the application form.',
+    problem:'Long government-style forms are hard for people who would rather speak in their own language than type.',
+    engineered:['Rule-based language understanding with no LLM: lakh/hazaar numbers, dates, phone digits, and spoken corrections','Session state machine where every answer stays provisional until confirmed, with field-by-field confirmation for critical values','PDF output with embedded Noto fonts so Kannada and Devanagari names render correctly','Cloudflare Pages Functions for speech-to-text and text-to-speech, plus a Durable Object that enforces atomic spending caps'],
+    approach:['The API key never reaches the browser; audio goes mic → voice detection → 16 kHz WAV → Pulse STT → interpreter → review → PDF','A typing mode works for everyone; voice needs an explicit consent tick'],
+    challenges:['Mixed-language numbers and names','Keeping a public speech API demo inside a fixed budget'],
+    results:['Parser: 24/24 fields correct on ground-truth text','Speech: 75% field accuracy and 93% on critical numbers, measured with synthetic voices'],
+    technologies:['React','TypeScript','Cloudflare Workers','Durable Objects','Smallest.ai','pdf-lib','Playwright'], links:[gh('Vaani'),{label:'Live app',url:'https://vaani-2gz.pages.dev/',kind:'demo'}], source:'Public Vaani repository, eval/results/SUMMARY.md, live deployment',
+    pipeline:['SPEECH','PULSE STT','NLU','CONFIRM','PDF']
+  },
+  {
+    id:'voice-prompt-builder', caseNo:'P-02', title:'Voice Prompt Builder: Chrome Side-Panel Extension', shortTitle:'Voice Prompt Builder', category:'products', status:'Hackathon', year:'2026', kind:'blueprint',
+    position:{x:4580,y:260,width:410,height:300,rotation:1.4}, summary:'Say a rough request out loud; a short adaptive interview turns it into a structured prompt and inserts it into ChatGPT, Claude, or Gemini.',
+    projectRole:'Co-built with one teammate.',
+    problem:'Vague prompts get vague answers, and most people never learn prompting techniques.',
+    engineered:['React Manifest V3 extension with site-specific composer adapters for ChatGPT, Claude, and Gemini','Insertion only after explicit approval, after checking the destination tab and hostname, and never over an existing draft','FastAPI backend with speech-to-text and FFmpeg conversion to 16 kHz WAV under bounded decoding','Adaptive multiple-choice interview of up to five questions that re-plans when an earlier answer changes'],
+    approach:['Provider keys stay in a local backend with token auth and body-size limits that refuses public bind addresses'],
+    challenges:['Reliable insertion into three different chat editors'],
+    results:['Working MVP with a hands-free voice mode and regenerate-with-feedback'],
+    technologies:['TypeScript','React','Chrome MV3','Python','FastAPI','OpenRouter','FFmpeg'], links:[gh('Voice-Prompt-Builder'),site('Voice-Prompt-Builder')], source:'Public repository (two contributors)'
+  },
+  {
+    id:'stillvoice', caseNo:'P-03', title:'StillVoice: Voice-Only Notes', shortTitle:'StillVoice', category:'products', status:'Prototype', year:'2026', kind:'clipping',
+    position:{x:4600,y:760,width:380,height:285,rotation:1.1}, summary:'A notes app with no keyboard: speak, watch a live draft appear, then a local Whisper model refines the final transcript.',
+    problem:'Capturing thoughts quickly and privately without typing.',
+    engineered:['Live browser speech draft followed by a local faster-whisper pass with voice activity detection','Prompting that preserves Hinglish and proper nouns','Next.js API routes with a Prisma/SQLite schema for notes and audio recordings'],
+    approach:['Fast draft in the browser, accurate transcript on the machine'], challenges:['Code-switched speech and names'],
+    results:['Working prototype'],
+    technologies:['Next.js','React','TypeScript','Prisma','SQLite','faster-whisper'], links:[gh('StillVoice'),site('StillVoice')], source:'Public repository'
+  },
+  {
+    id:'repvault', caseNo:'P-04', title:'RepVault: Offline-First Android Workout Tracker', shortTitle:'RepVault', category:'products', status:'Built', year:'2026', kind:'polaroid',
+    position:{x:5160,y:330,width:380,height:290,rotation:-1.6}, summary:'A Jetpack Compose app for logging sets, reps, and weight, with progress charts and a training heatmap. No account, no cloud.',
+    problem:'Tracking workout progress without handing personal data to a cloud service.',
+    engineered:['Room database with DAOs and a seeder of 59 pre-loaded exercises','Custom calendar heatmap and line-chart Compose components','JSON backup and import through the system file picker','Auto-fill of the previous session’s sets and per-exercise stats'],
+    approach:['MVVM with repositories, Navigation Compose, and DataStore preferences'], challenges:['Fast logging between sets with one hand'],
+    results:['Complete offline app with backup and restore'],
+    technologies:['Kotlin','Jetpack Compose','Material 3','Room','DataStore'], links:[gh('RepVault'),site('RepVault')], source:'Public repository'
+  },
+  // ---- Backend & tooling -----------------------------------------------------
+  {
+    id:'ledgercore', caseNo:'B-01', title:'LedgerCore: Loan Servicing on a Double-Entry Ledger', shortTitle:'LedgerCore', category:'tooling', status:'Built', year:'2026', kind:'report', featured:true,
+    position:{x:3980,y:1780,width:450,height:345,rotation:-1.1}, summary:'A loan-servicing backend where every rupee lives in an immutable double-entry ledger and stays correct under retries, duplicates, and concurrency.',
+    problem:'Loan balances drift when payments arrive twice, out of order, or at the same time.',
+    engineered:['No balance column: amounts owed are always derived from journals; money is stored as integer paise','PostgreSQL triggers that reject unbalanced or modified journals','Idempotency keys, request fingerprints, source-event de-duplication, and per-loan row locks','Flat-rate and reducing-balance EMI schedules, daily penalty accrual, reversals, roles, and an audit log'],
+    approach:['The database enforces the rules as well as the application','Repayments allocated in a fixed order: penalty → interest → due principal → future principal'],
+    challenges:['Exactly-once money movement under concurrent and duplicated requests'],
+    results:['Replayed 5,000 repayment deliveries across 400 loans: 0 unbalanced journals and 0 reconciliation differences','398 backend tests, 36 frontend unit tests, and 24 browser workflow tests'],
+    technologies:['Python','FastAPI','PostgreSQL','SQLAlchemy','Alembic','Pydantic','Next.js'], links:[gh('loan-account-and-ledger-service'),site('loan-account-and-ledger-service')], source:'Public loan-account-and-ledger-service repository README',
+    pipeline:['API','IDEMPOTENCY','ROW LOCK','JOURNAL','RECONCILE']
+  },
+  {
+    id:'code-atlas', caseNo:'B-02', title:'Code Atlas: Evidence-Bound Codebase Intelligence', shortTitle:'Code Atlas', category:'tooling', status:'Built', year:'2026', kind:'blueprint', featured:true,
+    position:{x:4580,y:1740,width:440,height:340,rotation:1.2}, summary:'Paste a GitHub URL and get a map of files, symbols, calls, routes, and execution flows, plus an assistant that cites exact lines and refuses to guess.',
+    problem:'AI assistants confidently describe code that does not exist.',
+    engineered:['Static analyzers for Python (ast) and TypeScript, JavaScript, Go, and Java (Tree-sitter) with import and inheritance resolution','Evidence records with file, line range, commit, and a hash of those lines, re-verified before use','Hybrid search on SQLite FTS5, a NetworkX code graph, snapshot comparison, and change-impact queries','Background job worker, Alembic migrations, token auth, and an ELK-laid-out graph UI'],
+    approach:['The LLM gets no tools, shell, or repository access, only verified evidence records','Repository code is analysed and never executed; shallow clones without hooks, submodules, or LFS'],
+    challenges:['Accurate cross-language symbol and call resolution'],
+    results:['Symbol and relationship precision/recall 1.000 on the benchmark fixtures; 104/104 citations valid','All 574 evidence records re-verify on a real open-source repository; 230+ automated tests'],
+    technologies:['Python','FastAPI','Tree-sitter','SQLite FTS5','NetworkX','Next.js','React'], links:[gh('Ingestion-Pipeline'),site('Ingestion-Pipeline')], source:'Public Ingestion-Pipeline repository README',
+    pipeline:['CLONE','PARSE','GRAPH','EVIDENCE','ASK']
+  },
+  {
+    id:'speech-api-qa', caseNo:'B-03', title:'Speech API QA Investigation Harness', shortTitle:'Speech API QA', category:'tooling', status:'Built', year:'2026', kind:'terminal',
+    position:{x:5170,y:1800,width:390,height:300,rotation:-1.5}, summary:'A budget-capped, evidence-driven harness that tested a commercial text-to-speech and speech-to-text API and its Python SDK, and found real defects.',
+    problem:'Finding contract, SDK, and documentation defects in a paid third-party API without overspending or leaking secrets.',
+    engineered:['Instrumented client with a reserve-first, append-only request ledger and budget caps enforced in code','Sequential requests at least 1.5 s apart with no retries, timeouts, size caps, and automatic halt','Redaction before every write, atomic checkpoints, and SHA-256 evidence manifests','Offline replay of recorded live bytes through the unmodified SDK'],
+    approach:['Phased, gated live testing that needs explicit approval for each phase'],
+    challenges:['Streaming SSE, WebSocket, and WAV handling under a strict request budget'],
+    results:['137 live requests, 5 confirmed findings including an SSE endpoint that yields no audio','101 offline tests using local SSE and WebSocket doubles'],
+    technologies:['Python','httpx','pytest','WebSockets','SSE','uv'], links:[gh('smallest-ai-qa-test')], source:'Public smallest-ai-qa-test repository (QA assessment)'
+  },
+  {
+    id:'react-xray', caseNo:'B-04', title:'React Codebase X-Ray', shortTitle:'React X-Ray', category:'tooling', status:'Prototype', year:'2026', kind:'blueprint',
+    position:{x:4060,y:2330,width:390,height:280,rotation:1.3}, summary:'A local web UI and CLI that maps a React or Next.js codebase: dependency graph, circular imports, routes, unused packages, and lint issues.',
+    problem:'Large React codebases are hard to understand quickly.',
+    engineered:['Analyzer for dependency graphs, circular imports, Next.js and React Router routes, unused packages, and ESLint findings','Opt-in diagnostics runner limited to whitelisted npm commands with a timeout','Express API with a React Flow graph UI and a CLI that writes JSON or Markdown reports'],
+    approach:['npm-workspaces monorepo with fixture apps that contain deliberate circular imports and orphaned files'],
+    challenges:['Supporting both Next.js routers and React Router'],
+    results:['Working web UI and CLI'],
+    technologies:['TypeScript','React','Express','React Flow','madge','ESLint'], links:[gh('React-Codebase-Xray'),site('React-Codebase-Xray')], source:'Public repository'
+  },
+  {
+    id:'nvidia-claude', caseNo:'B-05', title:'nvidia-claude: Claude Code on NVIDIA NIM', shortTitle:'nvidia-claude', category:'tooling', status:'Prototype', year:'2026', kind:'note',
+    position:{x:4700,y:2330,width:320,height:230,rotation:-2}, summary:'A launcher that runs Claude Code against NVIDIA NIM coding models through a managed local LiteLLM proxy.',
+    problem:'Using NVIDIA-hosted coding models from inside Claude Code.',
+    engineered:['Launcher that starts, checks, restarts, and stops a local LiteLLM proxy','Model mapping that drops parameters NIM rejects','Key storage with restricted permissions and isolation from other provider settings'],
+    approach:['Claude Code → local LiteLLM proxy → NVIDIA NIM'], challenges:['Protocol differences between Anthropic- and OpenAI-style APIs'],
+    results:['Early macOS prototype'],
+    technologies:['Bash','LiteLLM','Python','NVIDIA NIM'], links:[gh('nvidia-claude')], source:'Public repository'
   },
 ]
 
@@ -161,7 +336,24 @@ export const relationships: Relationship[] = [
   {id:'c-c',source:'compression',target:'cifar-cnn',type:'informs',label:'efficient inference',note:'Compression findings inform choices in efficient architecture design.'},
   {id:'h-c',source:'smart-helmet',target:'compression',type:'informs',label:'edge constraints',note:'Embedded deployment constraints motivate compact models and compression.'},
   {id:'r-s',source:'dynamic-pricing',target:'sentinel',type:'informs',label:'financial AI → governance',note:'Autonomous financial decision systems create the governance need Sentinel addresses.'},
-  {id:'w-t',source:'the-web',target:'sentinel',type:'shares-method',label:'typed React systems',note:'Both use TypeScript interfaces to keep complex UI state and entities inspectable.'},
+  {id:'w-t',source:'the-web',target:'react-xray',type:'shares-method',label:'visual code & graphs',note:'Both turn a connected structure into an explorable React graph view.'},
+  {id:'pg-polaris',source:'polaris-ground',target:'polaris',type:'extends',label:'operator console',note:'Polaris Ground is the operator-facing ground control station for the Polaris autonomy stack.'},
+  {id:'entropy-polaris-ground',source:'entropy-systems',target:'polaris-ground',type:'contributed-to',label:'PROFESSIONAL CONTRIBUTION',note:'Polaris Ground operator workflows were part of the Entropy Systems internship.'},
+  {id:'li-cobot',source:'local-interviewer',target:'cobot',type:'shares-method',label:'local AI assessment',note:'Both run question-and-answer assessment on local Ollama models with evidence-bound grading.'},
+  {id:'pp-cobot',source:'prashnopatra',target:'cobot',type:'informs',label:'academic assessment',note:'Faculty-approved paper generation complements COBOT’s faculty-controlled vivas.'},
+  {id:'pulse-split',source:'pulseboard',target:'splitbrain',type:'shares-method',label:'grounded retrieval',note:'Both answer only from retrieved evidence and keep inference local.'},
+  {id:'vla-egonav',source:'web-vla-agent',target:'egonav',type:'extends',label:'vision-language-action',note:'EgoNav grounds actions in a physical scene; the web agent grounds them in a live DOM.'},
+  {id:'vla-sentinel',source:'web-vla-agent',target:'sentinel',type:'shares-method',label:'action gating',note:'Both check and gate an agent’s proposed action before it executes.'},
+  {id:'sage-atlas',source:'code-atlas',target:'sage',type:'shares-method',label:'evidence-bound agents',note:'Code Atlas feeds the model only verified evidence; SAGE verifies agent output independently before merge.'},
+  {id:'atlas-xray',source:'react-xray',target:'code-atlas',type:'extends',label:'codebase intelligence',note:'Code Atlas generalises the React X-Ray dependency analysis to multiple languages with line-level evidence.'},
+  {id:'nim-sage',source:'nvidia-claude',target:'sage',type:'informs',label:'coding-agent tooling',note:'Both wrap coding agents with local infrastructure the developer controls.'},
+  {id:'ledger-sentinel',source:'ledgercore',target:'sentinel',type:'shares-method',label:'financial correctness',note:'Both put money movement behind immutable audit records and explicit rules.'},
+  {id:'vaani-vpb',source:'vaani',target:'voice-prompt-builder',type:'shares-method',label:'voice-first interfaces',note:'Both turn messy speech into structured, user-confirmed output.'},
+  {id:'still-vaani',source:'stillvoice',target:'vaani',type:'informs',label:'speech pipeline',note:'StillVoice’s draft-then-refine transcription is the same idea as Vaani’s provisional-until-confirmed answers.'},
+  {id:'qa-vaani',source:'speech-api-qa',target:'vaani',type:'validates',label:'speech API evaluation',note:'The QA harness probes the commercial speech API contract that Vaani depends on.'},
+  {id:'traffic-pricing',source:'smart-traffic',target:'dynamic-pricing',type:'shares-method',label:'RL control (PPO)',note:'Both frame a control problem as reinforcement learning with PPO policies.'},
+  {id:'openstack-gpu',source:'openstack',target:'gpu-platform',type:'shares-method',label:'private cloud ops',note:'Both treat compute infrastructure as reproducible, scripted deployment.'},
+  {id:'repvault-still',source:'repvault',target:'stillvoice',type:'shares-method',label:'private by default',note:'Both keep personal data on the device instead of in a cloud account.'},
 ]
 
 export const achievements = [

@@ -78,3 +78,25 @@
 /* Touch targets: at least 44px on coarse pointers. */
 @media (pointer:coarse){.zoom-controls button{width:44px;height:44px}.zoom-controls output{height:44px}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Annex E–F: products & voice, backend & tooling. */
+.zone--products{left:3880px;top:170px;width:1880px;height:1390px;border-color:rgba(70,168,199,.28)}
+.zone--products b{color:#7fb8ca;border-left:4px solid #46a8c7}
+.zone--tooling{left:3880px;top:1640px;width:1880px;height:1340px;border-color:rgba(207,170,87,.26)}
+.zone--tooling b{color:#cfaa57;border-left:4px solid #9c7a33}
+.evidence--products{border-bottom:5px solid #2f7d94}
+.evidence--tooling{border-bottom:5px solid #9c7a33}
+.mini-board .mini-node--products{background:#46a8c7}
+.mini-board .mini-node--tooling{background:#cfaa57}
+.minimap{width:176px}.mini-board{width:160px;height:84px}
+.evidence-pipeline{position:relative;z-index:1;display:flex;align-items:center;gap:4px;margin:10px 0 6px;padding:7px 8px;color:#e2ded2;background:#202a33;border:1px solid #344757;box-shadow:inset 0 0 18px rgba(0,0,0,.45);font:700 8px monospace;letter-spacing:.05em}
+.evidence-pipeline span{flex:1;padding:4px 2px;border:1px solid #587386;text-align:center;white-space:nowrap}
+.evidence-pipeline i{color:#a5cbd9;font-style:normal}
+.registration--three{left:3900px;top:120px}
+.board-tape--three{left:4440px;top:1580px;transform:rotate(14deg)}
+.fragment--three{left:5150px;top:2420px;width:230px;transform:rotate(-3deg)}
+.fragment--four{left:5180px;top:860px;width:250px;transform:rotate(2.5deg)}
+.grease-mark--two{left:3960px;top:2720px}
+/* Card summaries never run under the footer: they take the space left above it and fade if too long. */
+.evidence{display:flex;flex-direction:column;padding-bottom:44px}
+.evidence>*{flex-shrink:0}
+.evidence>p{flex:1 1 auto;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.2em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.2em),transparent)}

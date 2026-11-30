@@ -1,6 +1,6 @@
 import type { Camera, Position } from '../types'
 
-export const BOARD = { width: 4000, height: 3100, minScale: 0.18, maxScale: 1.55 }
+export const BOARD = { width: 5900, height: 3100, minScale: 0.12, maxScale: 1.55 }
 export const clampScale = (scale: number) => Math.min(BOARD.maxScale, Math.max(BOARD.minScale, scale))
 export const screenToBoard = (screenX: number, screenY: number, camera: Camera) => ({ x: (screenX-camera.x)/camera.scale, y: (screenY-camera.y)/camera.scale })
 export const zoomAt = (camera: Camera, screenX: number, screenY: number, requestedScale: number): Camera => {

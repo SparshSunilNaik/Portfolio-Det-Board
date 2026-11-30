@@ -74,7 +74,7 @@ describe('Phase 5 portrait and orientation',()=>{
   it('renders the optimized owner portrait through the Pages base path',()=>{const html=renderToStaticMarkup(createElement(ProfilePortrait));expect(html).toContain('profile/sparsh-naik.webp');expect(html).toContain('Portrait of Sparsh Sunil Naik');expect(html).toContain('width="600"');expect(html).toContain('height="750"')})
   it('retains the exact approved desktop camera configuration',()=>{expect(INITIAL_CAMERA).toEqual({x:-690,y:-395,scale:.72})})
   it('adds a subtle start marker and explicit evidence-card instruction',()=>{const html=renderToStaticMarkup(createElement(IdentityDossier,{onOverview:()=>undefined,onProject:()=>undefined}));expect(html).toContain('START HERE / CASE 000');expect(html).toContain('CLICK ANY EVIDENCE CARD TO INSPECT')})
-  it('briefs recruiters across Cobot, autonomy, infrastructure, AI, and research',()=>{const html=renderToStaticMarkup(createElement(GuidedOverview,{onClose:()=>undefined,onFocus:()=>undefined}));for(const title of ['COBOT','EgoNav VLA','Polaris','5G Edge Orchestrator','Sentinel','RL Dynamic Pricing'])expect(html).toContain(title);expect(html).toContain('BEST PAPER');expect(html).toContain('VIEW RESUME');expect(html).toContain('LINKEDIN');expect(html).toContain('GITHUB')})
+  it('briefs recruiters across Cobot, autonomy, infrastructure, AI, and research',()=>{const html=renderToStaticMarkup(createElement(GuidedOverview,{onClose:()=>undefined,onFocus:()=>undefined}));for(const title of ['COBOT','Vaani','LedgerCore','Code Atlas','EgoNav VLA','Polaris','SAGE','RL Dynamic Pricing'])expect(html).toContain(title);expect(html).toContain('BEST PAPER');expect(html).toContain('VIEW RESUME');expect(html).toContain('LINKEDIN');expect(html).toContain('GITHUB')})
 })
 
 describe('Stage B case intake',()=>{
@@ -101,6 +101,16 @@ describe('Stage B responsive storytelling',()=>{
   it('integrates the existing briefing with one clear investigation route',()=>{const html=renderToStaticMarkup(createElement(GuidedOverview,{onClose:()=>undefined,onFocus:()=>undefined}));expect(html).toContain('Briefing route');for(const step of ['IDENTITY','EXPERIENCE','SYSTEMS','RESEARCH','CONTACT'])expect(html).toContain(step)})
 })
 
+describe('GitHub portfolio expansion',()=>{
+  const added=['polaris-ground','local-interviewer','prashnopatra','web-vla-agent','pulseboard','openstack','smart-traffic','vaani','voice-prompt-builder','stillvoice','repvault','ledgercore','code-atlas','speech-api-qa','react-xray','nvidia-claude']
+  it('adds every selected public repository as a linked case file',()=>{for(const id of added){const project=projects.find(item=>item.id===id);expect(project,id).toBeDefined();expect(project!.links.some(link=>link.url.startsWith('https://github.com/SparshSunilNaik/')),id).toBe(true)}})
+  it('connects every new case file to the evidence graph',()=>{for(const id of added)expect(relationships.some(edge=>edge.source===id||edge.target===id),id).toBe(true)})
+  it('uses unique case numbers',()=>{const numbers=projects.map(project=>project.caseNo);expect(new Set(numbers).size).toBe(numbers.length)})
+  it('places products and tooling inside the widened board',()=>{expect(BOARD.width).toBeGreaterThan(5000);for(const project of projects.filter(item=>item.category==='products'||item.category==='tooling'))expect(project.position.x).toBeGreaterThanOrEqual(3880)})
+  it('draws diagrams for the new flagship systems',()=>{for(const id of ['vaani','ledgercore','code-atlas']){const html=renderToStaticMarkup(createElement(ProjectDiagram,{project:projects.find(item=>item.id===id)!}));expect(html).toContain('SYSTEM TRACE')}})
+  it('renders pipeline strips on cards that define one',()=>{const vaani=projects.find(item=>item.id==='vaani')!;const html=renderToStaticMarkup(createElement(EvidenceCard,{project:vaani,selected:false,dimmed:false,onSelect:()=>undefined,onPointerDown:()=>undefined}));expect(html).toContain('evidence-pipeline');expect(html).toContain('PULSE STT')})
+})
+
 describe('public copy tone',()=>{
   it('does not publish internal verification notes',()=>{const copy=JSON.stringify(projects)+JSON.stringify(relationships);for(const phrase of ['independently verified','not claimed','is claimed','Owner confirmation','descriptive scope','Resume reports','not yet verified'])expect(copy).not.toContain(phrase)})
 })
@@ -112,9 +122,9 @@ describe('keyboard shortcuts',()=>{
 describe('board coordinate transforms',()=>{
   it('preserves the board point beneath cursor while zooming',()=>{const camera={x:-200,y:-100,scale:.5};const before=screenToBoard(500,300,camera);const after=screenToBoard(500,300,zoomAt(camera,500,300,1));expect(after.x).toBeCloseTo(before.x);expect(after.y).toBeCloseTo(before.y)})
   it('clamps zoom bounds',()=>{expect(clampScale(0)).toBe(BOARD.minScale);expect(clampScale(9)).toBe(BOARD.maxScale)})
-  it('fits the full board and centers focused projects',()=>{const fit=fitCamera(1000,700);expect(BOARD.width*fit.scale).toBeLessThanOrEqual(920);const p=projects[0];const camera=focusCamera(p.position,1200,800,1);expect((p.position.x+p.position.width/2)*camera.scale+camera.x).toBeCloseTo(600);expect((p.position.y+p.position.height/2)*camera.scale+camera.y).toBeCloseTo(400)})
+  it('fits the full board and centers focused projects',()=>{const fit=fitCamera(1000,700);expect(BOARD.width*fit.scale).toBeLessThanOrEqual(920+1e-6);const p=projects[0];const camera=focusCamera(p.position,1200,800,1);expect((p.position.x+p.position.width/2)*camera.scale+camera.x).toBeCloseTo(600);expect((p.position.y+p.position.height/2)*camera.scale+camera.y).toBeCloseTo(400)})
 })
 
 describe('CASE 000 board locator',()=>{
-  it('preserves the featured evidence overview and live camera viewport',()=>{Object.defineProperties(globalThis,{innerWidth:{value:1440,configurable:true},innerHeight:{value:900,configurable:true}});const html=renderToStaticMarkup(createElement(Navigator,{query:'',setQuery:()=>undefined,category:'all',setCategory:()=>undefined,selectedId:null,onFocus:()=>undefined,onOverview:()=>undefined,camera:INITIAL_CAMERA,setCamera:()=>undefined}));expect(html).toContain('BOARD LOCATOR');expect(html).toContain('CASE GRID / 4K×3.1K');expect(html).toContain('mini-viewport');expect((html.match(/mini-node mini-node--/g)??[])).toHaveLength(projects.filter(project=>project.featured).length)})
+  it('preserves the featured evidence overview and live camera viewport',()=>{Object.defineProperties(globalThis,{innerWidth:{value:1440,configurable:true},innerHeight:{value:900,configurable:true}});const html=renderToStaticMarkup(createElement(Navigator,{query:'',setQuery:()=>undefined,category:'all',setCategory:()=>undefined,selectedId:null,onFocus:()=>undefined,onOverview:()=>undefined,camera:INITIAL_CAMERA,setCamera:()=>undefined}));expect(html).toContain('BOARD LOCATOR');expect(html).toContain('CASE GRID / 5.9K×3.1K');expect(html).toContain('mini-viewport');expect((html.match(/mini-node mini-node--/g)??[])).toHaveLength(projects.filter(project=>project.featured).length)})
 })

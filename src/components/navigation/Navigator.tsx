@@ -31,7 +31,7 @@ export function Navigator({query,setQuery,category,setCategory,selectedId,onFocu
     <div className="minimap" aria-hidden="true">
       <div className="locator-header"><span>BOARD LOCATOR</span><small><i/>LIVE</small></div>
       <div className="mini-board">{projects.filter(p=>p.featured).map(p=><i className={`mini-node mini-node--${p.category}`} key={p.id} style={{left:`${p.position.x/BOARD.width*100}%`,top:`${p.position.y/BOARD.height*100}%`}}/>)}<span className="mini-viewport" style={{width:`${Math.min(100,viewport.width/camera.scale/BOARD.width*100)}%`,height:`${Math.min(100,viewport.height/camera.scale/BOARD.height*100)}%`,left:`${Math.max(0,-camera.x/camera.scale/BOARD.width*100)}%`,top:`${Math.max(0,-camera.y/camera.scale/BOARD.height*100)}%`}}/></div>
-      <div className="locator-footer"><span>CASE GRID / 4K×3.1K</span><b>SYS 00</b></div>
+      <div className="locator-footer"><span>CASE GRID / {BOARD.width/1000}K×{BOARD.height/1000}K</span><b>SYS 00</b></div>
     </div>
   </>
 }
